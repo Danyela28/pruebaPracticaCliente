@@ -1,0 +1,71 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+    
+<body layout:fragment="body">
+    <div class="container mt-4">
+
+        <!-- Título -->
+        <h2 class="fw-bold text-uppercase text-center mb-4">Perfil de Usuario</h2>
+
+        <!-- Card de Usuario -->
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-dark text-white text-center">
+                <i class="bi bi-person-circle fs-3"></i>
+                <span class="ms-2">Información del Usuario</span>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <h6 class="fw-bold">Nombre</h6>
+                        <p th:text="|${usuario.Nombre} ${usuario.ApellidoPaterno} ${usuario.ApellidoMaterno}|"></p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="fw-bold">Usuario</h6>
+                        <p th:text="${usuario.UserName}"></p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="fw-bold">CURP</h6>
+                        <p th:text="${usuario.CURP}"></p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <h6 class="fw-bold">Fecha de Nacimiento</h6>
+                        <p th:text="${usuario.FechaNacimiento}"></p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="fw-bold">Correo Electrónico</h6>
+                        <p th:text="${usuario.Email}"></p>
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="fw-bold">Celular</h6>
+                        <p th:text="${usuario.Celular}"></p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">Puesto</h6>
+                        <p th:text="${usuario.Puesto.Nombre}"></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold">Empresa</h6>
+                        <p th:text="${usuario.Empresa.Nombre}"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón Editar -->
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <a class="btn btn-warning btn-lg fw-bold"
+               th:href="|@{/usuario/formEditable?IdUsuario=}${usuario.IdUsuario}|">
+                <i class="bi bi-pencil-square"></i> Editar Usuario
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+
